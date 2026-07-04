@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAFBFD;
+  --foreground: #0B1020;
+
+  --gradient-brand: linear-gradient(135deg, #6C5CE7 0%, #B8FF59 100%);
+  --shadow-glow: 0 0 25px rgba(184, 255, 89, 0.4);
+
+  /* Fallbacks for custom fonts */
+  --font-plus-jakarta: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-dancing-script: var(--font-dancing-script), cursive;
 }
 
-@theme inline {
-  --color-background: var(--background);
+@theme {
+  --color-page: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-muted-foreground: #64748B;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-card: #FFFFFF;
+  --color-brand: #6C5CE7;
+  --color-brand-purple: #6C5CE7;
+  --color-success: #10B981;
+  --color-rating: #F59E0B;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-sans: var(--font-plus-jakarta);
+  --font-display: var(--font-plus-jakarta);
+  --font-cursive: var(--font-dancing-script);
+
+  --shadow-glow: var(--shadow-glow);
+
+  --animate-marquee: marquee 25s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-plus-jakarta);
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Custom scrollbar to match luxury premium design */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
 }
